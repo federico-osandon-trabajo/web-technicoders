@@ -8,33 +8,35 @@ import Lenis from '@studio-freight/lenis'
 import { ButtonCto, ContactoSection, EquipoSection, Footer, Soluciones, SpanGradient, TecnologiasSection, TestimonioSection, TextReveal, TitleSection } from '@/components'
 import Image from 'next/image'
 
-export default function Home(){
-    const [ activeNumber, setActiveNumber ] = useState(1)
-    const sectionHero         = useRef(null)
-    const section2            = useRef(null)
-    const contentSection2     = useRef(null)
+export default function Home() {
+    const [activeNumber, setActiveNumber] = useState(1)
+    const sectionHero = useRef(null)
+    const section2 = useRef(null)
+    const contentSection2 = useRef(null)
     const contentInfoSection2 = useRef(null)
-    const section2b           = useRef(null)
-    const section3            = useRef(null)
-    const section3a           = useRef(null)
-    const section3b           = useRef(null)
-    const section3c           = useRef(null)
-    const section3d           = useRef(null)
-    const titleSection3       = useRef(null)
+    const section2b = useRef(null)
+    const section3 = useRef(null)
+    const section3a = useRef(null)
+    const section3b = useRef(null)
+    const section3c = useRef(null)
+    const section3d = useRef(null)
+    const titleSection3 = useRef(null)
 
     const contentSection3 = useRef(null)
-    const section4        = useRef(null)
+    const numberDisplay = useRef(null)
+    const videoDisplay = useRef(null)
+    const section4 = useRef(null)
 
     gsap.registerPlugin(ScrollTrigger)
 
     useEffect(() => {
         const lenis = new Lenis()
-        lenis.on('scroll', ScrollTrigger.update)    
+        lenis.on('scroll', ScrollTrigger.update)
         gsap.ticker.add(time => {
             lenis.raf(time * 1000)
-        }) 
+        })
         gsap.ticker.lagSmoothing(0)
-        ScrollTrigger.refresh() 
+        ScrollTrigger.refresh()
     })
 
     useGSAP(() => {
@@ -85,34 +87,34 @@ export default function Home(){
                 // markers: true,
             },
         })
-        .to(contentSection2Current, {
-            // scale: 2,
-            width: '100vw',
-            height: '100vh',
-            ease: "power1.inOut",
-        })
-        .to(contentSection3Current, {
-            width: '100vw',
-            height: '100vh',
-            ease: "power1.inOut",
-        },'<')
-        .to(contentSection2Current,{
-            width: '100vw',
-            height: '100vh',
-        })
-        .to(contentInfoSection2Current,{
-            opacity: 1,
-        },0)
-        .to(contentSection2Current, {
-            width: '150px',
-            height: '150px',
-            ease: "power1.inOut",
-        })
-        .to(contentSection3Current, {
-            width: '150px',
-            height: '150px',
-            ease: "power1.inOut",
-        },'<')
+            .to(contentSection2Current, {
+                // scale: 2,
+                width: '100vw',
+                height: '100vh',
+                ease: "power1.inOut",
+            })
+            .to(contentSection3Current, {
+                width: '100vw',
+                height: '100vh',
+                ease: "power1.inOut",
+            }, '<')
+            .to(contentSection2Current, {
+                width: '100vw',
+                height: '100vh',
+            })
+            .to(contentInfoSection2Current, {
+                opacity: 1,
+            }, 0)
+            .to(contentSection2Current, {
+                width: '150px',
+                height: '150px',
+                ease: "power1.inOut",
+            })
+            .to(contentSection3Current, {
+                width: '150px',
+                height: '150px',
+                ease: "power1.inOut",
+            }, '<')
 
         // Desaparece contentSection2 cuando la sección 3 se desplaza
         gsap.to(contentSection2Current, {
@@ -135,42 +137,36 @@ export default function Home(){
             },
             opacity: 1,
         })
-        
+
+        // Transition from number to video as box expands
+        const numberDisplayCurrent = numberDisplay.current
+        const videoDisplayCurrent = videoDisplay.current
+
         gsap.timeline({
             scrollTrigger: {
                 trigger: section4Current,
                 start: "top bottom",
                 end: "top top",
                 scrub: true,
-                markers: true,
             },
         })
-        .to(contentSection3Current, {
-            width: '100vw',
-            height: '100vh',
-            opacity: 0,
-            borderRadius: '0px',
-            ease: "power1.inOut",
-        })
-
-        gsap.timeline({
-            scrollTrigger: {
-                trigger: section4Current,
-                start: "top top+=3%",
-                end: "top top",
-                scrub: true,
-                // markers: true,
-            },
-        })
-        .to(section4Current, {
-            display: 'flex'
-        })
-        .to(contentSection3Current, {
-            opacity: 0,
-        })         
+            .to(contentSection3Current, {
+                width: '100vw',
+                height: '100vh',
+                borderRadius: '0px',
+                ease: "power1.inOut",
+            })
+            .to(numberDisplayCurrent, {
+                opacity: 0,
+                ease: "power1.inOut",
+            }, 0)
+            .to(videoDisplayCurrent, {
+                opacity: 1,
+                ease: "power1.inOut",
+            }, 0.3)
     })
 
-    useGSAP(()=>{
+    useGSAP(() => {
         const section3current = section3.current
         const section3acurrent = section3a.current
         const section3bcurrent = section3b.current
@@ -188,18 +184,18 @@ export default function Home(){
 
             // Pin efecto
             ScrollTrigger.create({
-                    trigger: section,
-                    start: 'top top',
-                    endTrigger: nextSection,
-                    end: 'top top',
-                    pin: true,
-                    pinSpacing: false,
-                    scrub: true,
-                    onEnter: () => setActiveNumber(index + 1),
-                    onEnterBack: () => setActiveNumber(index + 1),
-                    // markers: true,
-                },
-                
+                trigger: section,
+                start: 'top top',
+                endTrigger: nextSection,
+                end: 'top top',
+                pin: true,
+                pinSpacing: false,
+                scrub: true,
+                onEnter: () => setActiveNumber(index + 1),
+                onEnterBack: () => setActiveNumber(index + 1),
+                // markers: true,
+            },
+
             )
 
             // Efecto persiana
@@ -278,69 +274,69 @@ export default function Home(){
         //     // x: '100%',
         // })
 
-        gsap.fromTo(titleSection3Current, 
+        gsap.fromTo(titleSection3Current,
             { opacity: 0 }, // Estado inicial
             {
-              scrollTrigger: {
-                trigger: section3Current,
-                start: "top 25%",
-                end: "500% bottom",
+                scrollTrigger: {
+                    trigger: section3Current,
+                    start: "top 25%",
+                    end: "500% bottom",
+                    scrub: true,
+                    toggleActions: "play reverse play reverse",
+                    // markers: true,
+                },
+                opacity: 1,
+                ease: "power1.inOut",
+            }
+        )
+
+        // Animación para la desaparición del título al llegar a la sección 4
+        gsap.to(titleSection3Current, {
+            scrollTrigger: {
+                trigger: section4Current,
+                start: "top 80%",
                 scrub: true,
                 toggleActions: "play reverse play reverse",
-                // markers: true,
-              },
-              opacity: 1,
-              ease: "power1.inOut",
-            }
-          )
-        
-          // Animación para la desaparición del título al llegar a la sección 4
-          gsap.to(titleSection3Current, {
-            scrollTrigger: {
-              trigger: section4Current,
-              start: "top 80%",             
-              scrub: true,
-              toggleActions: "play reverse play reverse",
-            //   markers: true,
+                //   markers: true,
             },
             opacity: 0,
             ease: "power1.inOut",
-          });
- 
-  
-        
-        
+        });
+
+
+
+
 
     })
-    
-    
+
+
     return (
         <div className="relative items-center justify-items-center min-h-screen gap-16 font-[family-name:var(--font-geist-sans)] bg-green-300 -z-50">
             <main className="flex flex-col justify-start items-start sm:items-start w-full ">
-                <section 
+                <section
                     ref={sectionHero}
                     className="flex flex-col justify-center items-center w-full h-screen bg-black"
                 >
-                    <div className="relative flex flex-col justify-center items-center w-full h-screen px-[5%] pt-[10%] ">                    
-                        <div 
-                            
+                    <div className="relative flex flex-col justify-center items-center w-full h-screen px-[5%] pt-[10%] ">
+                        <div
+
                             className="relative flex flex-col gap-y-20 items-start justify-start w-[100%] h-screen"
                         >
                             <div className="absolute left-0 bottom-0 flex flex-col justify-end items-start w-[100%] h-full">
-                                <h1 className="text-2xl">Agencia de marketing digital y diseño web</h1> 
+                                <h1 className="text-2xl">Agencia de marketing digital y diseño web</h1>
                                 <div className='flex flex-col items-start justify-start w-full '>
-                                    <span 
+                                    <span
                                         // ref={heroTitle1} 
-                                        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }} 
+                                        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}
                                         className="text-[55px]  md:text-[152px]  xl:text-[220px] font-bold leading-none text-nowrap"
                                     >
                                         Impulsamos
-                                    </span>  
+                                    </span>
                                     {/* text-transparent */}
-                                    <span 
+                                    <span
                                         className="text-[55px] md:text-[152px] xl:text-[220px] font-bold bg-clip-text  bg-gradient-to-r from-teal-400 to-cyan-400 text-nowrap"
                                         // ref={heroTitle2} 
-                                        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)'}} 
+                                        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}
                                     >
                                         <SpanGradient>
                                             Tu Negocio
@@ -348,7 +344,7 @@ export default function Home(){
                                     </span>
 
                                 </div>
-                            </div>                       
+                            </div>
                             {/* <button 
                                 className="px-[20px] py-[5px] border-[3px] border-cyan-400 rounded-full"
                                 
@@ -358,115 +354,125 @@ export default function Home(){
                                 </span>
                             </button>                         */}
                         </div>
-                        <video 
-                            autoPlay={true} 
-                            playsInline={true} 
-                            muted={true} 
-                            loop={true} 
-                            preload="auto" 
-                            poster="/assets/images/image2.webp" 
+                        <video
+                            autoPlay={true}
+                            playsInline={true}
+                            muted={true}
+                            loop={true}
+                            preload="auto"
+                            poster="/assets/images/image2.webp"
                             className="absolute top-0 left-0 w-full min-w-full h-full object-cover -z-10"
                         >
-                           
+
                             <source src="/assets/videos/intro-factoria-video.mp4" type="video/mp4" />
                         </video>
                     </div>
                 </section>
-                
+
                 {/* esta es la sección del problema */}
-                <section 
+                <section
                     ref={section2}
                     className="flex flex-col justify-center items-center w-full h-screen bg-transparent z-0"
                 >
-                    <div 
+                    <div
                         ref={contentSection2}
                         className='absolute flex flex-col justify-start items-start w-[400px] h-[400px] bg-[#0E1629] rounded-2xl overflow-hidden p-[5%]'
-                        
+
                     >
-                            <div
-                                ref={contentInfoSection2}
-                                className="flex flex-col justify-start items-start gap-8 opacity-0"
-                            >
-                                <h2 className="text-[30px] md:text-[55px] lg:text-[80px] text-white leading-none font-semibold mt-16">
-                                    Somos tu {' '}
-                                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
-                                        socio
-                                    </span><br />
-                                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
-                                        digital {' '}
-                                    </span> 
-                                    <br />
-                                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
-                                        estratégico
-                                    </span> 
-                                </h2>
-                                <p className="text-xl w-[40%] text-balance">
-                                    Al elegirnos como tu Socio Digital Estratégico para impulsar tu 
-                                    negocio, el coste del desarrollo de tu nueva página web o 
-                                    ecommerce lo asumimos nosotros.
-                                </p>
-                                <p className="text-xl">
+                        <div
+                            ref={contentInfoSection2}
+                            className="flex flex-col justify-start items-start gap-8 opacity-0"
+                        >
+                            <h2 className="text-[30px] md:text-[55px] lg:text-[80px] text-white leading-none font-semibold mt-16">
+                                Somos tu {' '}
+                                <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
+                                    socio
+                                </span><br />
+                                <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
+                                    digital {' '}
+                                </span>
+                                <br />
+                                <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
+                                    estratégico
+                                </span>
+                            </h2>
+                            <p className="text-xl w-[40%] text-balance">
+                                Al elegirnos como tu Socio Digital Estratégico para impulsar tu
+                                negocio, el coste del desarrollo de tu nueva página web o
+                                ecommerce lo asumimos nosotros.
+                            </p>
+                            <p className="text-xl">
 
-                                </p>
-                                <p className="text-xl">
+                            </p>
+                            <p className="text-xl">
 
-                                </p>
-                               
-                                <ButtonCto>
-                                    Saber más
-                                </ButtonCto>
-                                <div className='absolute top-24 right-24 flex flex-col gap-4 items-start justify-start '>
-                                    <div className='flex justify-start items-center gap-1 bg-[#FFFFFF30] py-[8px] px-[16px] rounded-full w-full'>
-                                        <span className='bg-[#0E1629] flex justify-center items-center rounded-full p-2 w-[40px] h-[40px]'>
-                                            <img src="/flecha.svg" alt="logo" />
-                                        </span>
-                                        95% de sastifacción cliente
-                                    </div>
-                                    <div className='flex justify-start items-center gap-1 bg-[#FFFFFF30] py-[8px] px-[16px] rounded-full w-full'>
-                                        <span className='bg-[#0E1629] flex justify-center items-center rounded-full p-2 w-[40px] h-[40px]'>
-                                            <img src="/flecha.svg" alt="logo" />
-                                        </span>
-                                        Ayudamos a más de 100 empresas
-                                    </div>
-                                    <div className='flex justify-start items-center gap-1 bg-[#FFFFFF30] py-[8px] px-[16px] rounded-full w-full'>
-                                        <span className='bg-[#0E1629] flex justify-center items-center rounded-full p-2 w-[40px] h-[40px]'>
-                                            <img src="/flecha.svg" alt="logo" />
-                                        </span>
-                                        Metodología con garantía
-                                    </div>
+                            </p>
+
+                            <ButtonCto>
+                                Saber más
+                            </ButtonCto>
+                            <div className='absolute top-24 right-24 flex flex-col gap-4 items-start justify-start '>
+                                <div className='flex justify-start items-center gap-1 bg-[#FFFFFF30] py-[8px] px-[16px] rounded-full w-full'>
+                                    <span className='bg-[#0E1629] flex justify-center items-center rounded-full p-2 w-[40px] h-[40px]'>
+                                        <img src="/flecha.svg" alt="logo" />
+                                    </span>
+                                    95% de sastifacción cliente
+                                </div>
+                                <div className='flex justify-start items-center gap-1 bg-[#FFFFFF30] py-[8px] px-[16px] rounded-full w-full'>
+                                    <span className='bg-[#0E1629] flex justify-center items-center rounded-full p-2 w-[40px] h-[40px]'>
+                                        <img src="/flecha.svg" alt="logo" />
+                                    </span>
+                                    Ayudamos a más de 100 empresas
+                                </div>
+                                <div className='flex justify-start items-center gap-1 bg-[#FFFFFF30] py-[8px] px-[16px] rounded-full w-full'>
+                                    <span className='bg-[#0E1629] flex justify-center items-center rounded-full p-2 w-[40px] h-[40px]'>
+                                        <img src="/flecha.svg" alt="logo" />
+                                    </span>
+                                    Metodología con garantía
                                 </div>
                             </div>
-                            <img 
-                                src="assets/images/cohete.webp" 
-                                alt="choete" 
-                                className="absolute -right-10 -bottom-24 z-100" 
-                                // data-scroll 
-                                // data-scroll-speed='.2' 
-                                // loading="lazy"
-                            />
-                            {/* <Image src={'/assets/images/cohete.webp'} alt="choete" className="absolute -right-10 -bottom-24 z-100" fill /> */}
                         </div>
+                        <img
+                            src="assets/images/cohete.webp"
+                            alt="choete"
+                            className="absolute -right-10 -bottom-24 z-100"
+                        // data-scroll 
+                        // data-scroll-speed='.2' 
+                        // loading="lazy"
+                        />
+                        {/* <Image src={'/assets/images/cohete.webp'} alt="choete" className="absolute -right-10 -bottom-24 z-100" fill /> */}
+                    </div>
                     {/* </div> */}
 
-                    {/* esta es la sección del problema */}
-                    <div 
+                    {/* esta es la sección del número que se transforma en video */}
+                    <div
                         ref={contentSection3}
-                        className='absolute flex flex-col justify-center items-center w-[400px] h-[400px] bg-slate-800 rounded-2xl opacity-0'
-                        
+                        className='absolute flex flex-col justify-center items-center w-[400px] h-[400px] bg-slate-800 rounded-2xl opacity-0 overflow-hidden'
                     >
-                        <div className='text-white'>
+                        <div ref={numberDisplay} className='absolute text-white z-10'>
                             <h2 className="text-8xl font-bold">{`0${activeNumber}`}</h2>
-                          
                         </div>
+                        <video
+                            ref={videoDisplay}
+                            autoPlay={true}
+                            playsInline={true}
+                            muted={true}
+                            loop={true}
+                            preload="auto"
+                            poster="/assets/images/image2.webp"
+                            className="absolute top-0 left-0 w-full h-full object-cover opacity-0"
+                        >
+                            <source src="/assets/videos/intro-factoria-video.mp4" type="video/mp4" />
+                        </video>
                     </div>
-                </section>                
+                </section>
 
-                <section 
+                <section
                     ref={section2b}
                     className="flex flex-col justify-center items-center w-full h-screen bg-transparent"
                 >
-                </section>    
-            
+                </section>
+
                 <section
                     className='relativeflex flex-col w-full'
                 >
@@ -475,8 +481,8 @@ export default function Home(){
                             ref={titleSection3}
                             className="flex flex-col text-balance text-[80px] font-bold leading-none text-black w-full opacity-1"
                         >
-                            Estrategia,<br/>
-                            acción, <br/>
+                            Estrategia,<br />
+                            acción, <br />
                             <SpanGradient>
                                 resultados
                             </SpanGradient>
@@ -484,19 +490,19 @@ export default function Home(){
                     </div>
 
                     <div // section
-                        ref={section3} 
+                        ref={section3}
                         className="relative flex items-center justify-center w-full h-screen bg-gray-100 -z-10"
                     >
-                        <div 
+                        <div
                             className="flex justify-center items-center w-full h-full"
                         >
-                            <div 
+                            <div
                                 className='w-1/2 h-full'
                             >
                                 {/* <h2 className="text-5xl text-black">Primera sección</h2> */}
 
                             </div>
-                            <div 
+                            <div
                                 className="relative flex justify-center items-center w-1/2 h-full overflow-hidden"
                             >
                                 <Image
@@ -519,7 +525,7 @@ export default function Home(){
                     <div ref={section3a} className="relative flex items-center justify-center w-full h-screen bg-gray-100 -z-10">
                         <div className="flex justify-center items-center w-full h-full">
                             <div className='w-1/2 h-full'>
-                            {/* <h2 className="text-5xl">Segunda sección</h2> */}
+                                {/* <h2 className="text-5xl">Segunda sección</h2> */}
 
                             </div>
                             <div className="relative flex justify-center items-center w-1/2 h-full overflow-hidden">
@@ -530,7 +536,7 @@ export default function Home(){
                                     style={{ objectFit: 'cover' }}
                                     loading="lazy"
                                 />
-                                 <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-[80%] p-[5%] mt-[30%]'>
+                                <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-[80%] p-[5%] mt-[30%]'>
                                     <h3 className='text-[32px] font-semibold'>Transformamos datos en <SpanGradient>decisiones estratégicas</SpanGradient></h3>
                                     <p>Transformamos datos en acciones concretas. Nuestro enfoque analítico te ofrece informes claros y análisis en tiempo real que orientan cada estrategia. Con una visión 360° de tu presencia digital, podrás tomar decisiones informadas que impulsan tu negocio y maximizan tu retorno de inversión.</p>
                                 </div>
@@ -552,7 +558,7 @@ export default function Home(){
                                     style={{ objectFit: 'cover' }}
                                     loading="lazy"
                                 />
-                                 <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-[80%] p-[5%] mt-[30%]'>
+                                <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-[80%] p-[5%] mt-[30%]'>
                                     <h3 className='text-[32px] font-semibold'>Un <SpanGradient>enfoque holístico</SpanGradient> para tu éxito digital</h3>
                                     <p>Como tu socio digital estratégico, creamos una estrategia completa que integra cada aspecto de tu marketing digital. Desde SEO y publicidad paga hasta contenido y redes sociales, todas las acciones están alineadas para lograr resultados sólidos y coherentes. Juntos, diseñamos una experiencia de marca que conecta profundamente con tu audiencia.</p>
                                 </div>
@@ -565,14 +571,14 @@ export default function Home(){
                             <div className='w-1/2 h-full'>
                             </div>
                             <div className="relative flex justify-center items-center w-1/2 h-full overflow-hidden">
-                            <Image
-                                src="/assets/images/image4.webp"
-                                fill
-                                alt="Imagen sección 4"
-                                style={{ objectFit: 'cover' }}
-                                loading="lazy"
-                            />
-                             <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-[80%] p-[5%] mt-[30%]'>
+                                <Image
+                                    src="/assets/images/image4.webp"
+                                    fill
+                                    alt="Imagen sección 4"
+                                    style={{ objectFit: 'cover' }}
+                                    loading="lazy"
+                                />
+                                <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-[80%] p-[5%] mt-[30%]'>
                                     <h3 className='text-[32px] font-semibold'><SpanGradient>Acompañamiento continuo</SpanGradient> para un crecimiento sostenible</h3>
                                     <p>No estamos aquí solo para una campaña; somos tu partner estratégico a largo plazo. Te acompañamos de forma continua, adaptando nuestras tácticas a medida que tu negocio y el mercado evolucionan. Así, aseguramos que cada inversión en marketing impulse un crecimiento sostenible y duradero.</p>
                                 </div>
@@ -585,81 +591,62 @@ export default function Home(){
                             <div className='w-1/2 h-full'>
                             </div>
                             <div className="relative flex justify-center items-center w-1/2 h-full overflow-hidden">
-                            {/* <Image
+                                {/* <Image
                                 src="/assets/images/image5.webp"
                                 fill
                                 alt="Imagen sección 5"
                                 style={{ objectFit: 'cover' }}
                                 loading="lazy"
                             /> */}
-                             <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-full p-[5%] mt-[30%]'>
-                                <h3 className='text-[32px] font-semibold'></h3>
-                                <p></p>
-                            </div>
+                                <div className='absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] w-full p-[5%] mt-[30%]'>
+                                    <h3 className='text-[32px] font-semibold'></h3>
+                                    <p></p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <section 
-                    // mirar la diferencia entre hidden y none, que hace que no funcinoes
+                <section
+                    ref={section4}
                     className="flex flex-col justify-center items-center w-full h-screen bg-gray-100"
-                    >
-                    <div 
-                        ref={section4} 
-                        className='hidden flex-col justify-center items-center w-full h-full'
-                    >
-                        <video 
-                            autoPlay={true} 
-                            playsInline={true} 
-                            muted={true} 
-                            loop={true} 
-                            preload="auto" 
-                            poster="/assets/images/image2.webp" 
-                            className="w-full min-w-full h-full object-cover z-10"
-                        >
-                           
-                            <source src="/assets/videos/intro-factoria-video.mp4" type="video/mp4" />
-                        </video>
-                      
-                    </div>
-                
+                >
                 </section>
                 <Soluciones />
-                <section                  
+                <section
                     className="flex flex-col justify-center items-center w-full h-screen bg-transparent"
                 >
-                    <div 
+                    <div
                         className='flex justify-center items-center w-full h-full bg-slate-200'
                     >
-                       <video 
-                            autoPlay={true} 
-                            playsInline={true} 
-                            muted={true} 
-                            loop={true} 
-                            preload="auto" 
-                            poster="/assets/images/image2.webp" 
+                        <video
+                            autoPlay={true}
+                            playsInline={true}
+                            muted={true}
+                            loop={true}
+                            preload="auto"
+                            poster="/assets/images/image2.webp"
                             className="w-full min-w-full h-full object-cover z-10"
                         >
-                           
+
                             <source src="/assets/videos/intro-factoria-video.mp4" type="video/mp4" />
                         </video>
                     </div>
                 </section>
                 <TextReveal />
-                <section                  
+                <section
                     className="flex flex-col justify-center items-center w-full  bg-transparent"
-                >                    
+                >
                     <EquipoSection />
-                </section>                
-                <TecnologiasSection />                
-                <TestimonioSection />               
+                </section>
+                <TecnologiasSection />
+                <TestimonioSection />
                 <ContactoSection >
                     <TitleSection
                         size='104px'
                         bold='font-semibold'
                     >
-                        <SpanGradient>¡Cuéntanos</SpanGradient><br/>
+                        <SpanGradient>¡Cuéntanos</SpanGradient><br />
                         tus ideas!
                     </TitleSection>
                 </ContactoSection>

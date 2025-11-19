@@ -32,10 +32,10 @@ const equipo = [
     }
 ]
 
-const Empleado = ({item}) => {
+const Empleado = ({ item }) => {
     return (
         <div className="relative h-[500px]">
-            <img src={item.image} alt="logo" className="w-ful h-full" loading="lazy"/>
+            <img src={item.image} alt="logo" className="w-ful h-full" loading="lazy" />
             <div className="absolute bottom-8 flex flex-col justify-center items-center gap-2 w-full">
                 <h3 className="font-semibold">Federico Osandón</h3>
                 <p>Desarrollador</p>
@@ -44,14 +44,14 @@ const Empleado = ({item}) => {
     )
 }
 
-const EmpleadosList = ({equipo}) => {
+const EmpleadosList = ({ equipo }) => {
     return (
         <div className="flex justify-around items-start w-full">
             {equipo.map((item, index) => (
                 <SwiperSlide key={index}>
-                    <Empleado  item={item} />
+                    <Empleado item={item} />
                 </SwiperSlide>
-            ))}                    
+            ))}
         </div>
     )
 }
@@ -65,7 +65,7 @@ export const EquipoSection = () => {
                     slidesPerView={4}
                     spaceBetween={0}
                     freeMode={true}
-                  
+
                     pagination={{
                         clickable: true,
                     }}
@@ -75,7 +75,7 @@ export const EquipoSection = () => {
                     {/* <EmpleadosList equipo={equipo} /> */}
                     <SwiperSlide>
                         <div className="relative  h-[500px]">
-                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy"/>
+                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy" />
                             <div className="absolute bottom-8 flex flex-col justify-center items-center gap-2 w-full">
                                 <h3 className="font-semibold">Federico Osandón</h3>
                                 <p>Desarrollador</p>
@@ -85,7 +85,7 @@ export const EquipoSection = () => {
                     </SwiperSlide>
                     <SwiperSlide>
                         <div className="relative  h-[500px]">
-                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy"/>
+                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy" />
                             <div className="absolute bottom-8 flex flex-col justify-center items-center gap-2 w-full">
                                 <h3 className="font-semibold">Federico Osandón</h3>
                                 <p>Desarrollador</p>
@@ -95,7 +95,7 @@ export const EquipoSection = () => {
                     </SwiperSlide>
                     <SwiperSlide>
                         <div className="relative  h-[500px]">
-                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy"/>
+                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy" />
                             <div className="absolute bottom-8 flex flex-col justify-center items-center gap-2 w-full">
                                 <h3 className="font-semibold">Federico Osandón</h3>
                                 <p>Desarrollador</p>
@@ -105,7 +105,7 @@ export const EquipoSection = () => {
                     </SwiperSlide>
                     <SwiperSlide>
                         <div className="relative  h-[500px]">
-                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy"/>
+                            <img src='/assets/images/personal/personal.jpg' alt="logo" className="w-ful h-full rounded-xl" loading="lazy" />
                             <div className="absolute bottom-8 flex flex-col justify-center items-center gap-2 w-full">
                                 <h3 className="font-semibold">Federico Osandón</h3>
                                 <p>Desarrollador</p>
@@ -113,13 +113,13 @@ export const EquipoSection = () => {
                         </div>
 
                     </SwiperSlide>
-                          
+
                 </Swiper>
                 <ButtonCto>Conoce Más Sobre Nosotros</ButtonCto>
             </div>
-            
-                
-                
+
+
+
         </>
     )
 }
